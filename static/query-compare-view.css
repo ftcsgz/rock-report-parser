@@ -1,0 +1,52 @@
+.query-compare-view [hidden] { display: none !important; }
+.query-compare-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.query-compare-tools input[type="search"] { width: min(16rem, 100%); min-width: 0; }
+.query-compare-common {
+  display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap; cursor: pointer;
+}
+.query-compare-common input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); }
+.query-compare-heading {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 2px 8px;
+}
+.query-compare-heading span { min-width: 0; }
+.query-compare-heading .query-compare-detail { padding: 2px 0; font-size: 12px; }
+.query-compare-table .numeric-value { font-variant-numeric: tabular-nums; }
+.query-compare-table .field-unit { color: var(--muted); font-size: 12px; font-weight: 400; }
+.query-compare-missing { color: #758398; }
+.query-compare-table tr.query-compare-group > th:first-child {
+  position: static; width: auto;
+  padding: 0; background: #edf2f8; border-bottom-color: #d8e1ec;
+}
+.query-compare-group-toggle, .query-compare-name {
+  border: 0; border-radius: 3px; background: transparent; color: inherit;
+  font: inherit; text-align: start; cursor: pointer;
+}
+.query-compare-group-toggle {
+  position: sticky; inset-inline-start: 0;
+  padding: 6px 16px; max-width: min(60vw, 36rem); overflow-wrap: anywhere;
+  color: #405675; font-weight: 600; font-size: 12px;
+}
+.query-compare-group-toggle::before {
+  content: ''; display: inline-block; width: 6px; height: 6px;
+  margin-inline-end: 9px; border-right: 1.5px solid; border-bottom: 1.5px solid;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.query-compare-group-toggle[aria-expanded="true"]::before { transform: translateY(-2px) rotate(45deg); }
+.query-compare-group-toggle:disabled { opacity: 1; cursor: default; }
+.query-compare-name { padding: 0; white-space: normal; overflow-wrap: anywhere; color: #345b87; }
+.query-compare-name:hover { text-decoration: underline; }
+.query-compare-empty { padding: 14px 16px; margin: 0; }
+@media (max-width: 760px) {
+  .query-compare-tools { padding: 8px 10px; gap: 8px 12px; }
+  .query-compare-tools input[type="search"] { flex: 1 1 8rem; }
+  .query-compare-group-toggle { padding-inline: 10px; }
+}

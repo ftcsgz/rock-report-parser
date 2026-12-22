@@ -1,0 +1,208 @@
+-- Rock Report App schema v3 · Generated from app/models.py.
+-- Read-only reference. Run python scripts/init_db.py --check before initialization.
+-- Use python scripts/init_db.py to initialize an owned project database.
+-- Refresh this reference with python scripts/init_db.py --print-schema.
+
+-- CREATE TABLE app_meta (
+--     `key` VARCHAR(80) NOT NULL,
+--     value TEXT NOT NULL,
+--     PRIMARY KEY (`key`)
+-- );
+
+-- CREATE TABLE field_definitions (
+--     `key` VARCHAR(120) NOT NULL,
+--     label VARCHAR(255) NOT NULL,
+--     value_type VARCHAR(24) NOT NULL,
+--     unit VARCHAR(80),
+--     PRIMARY KEY (`key`)
+-- );
+
+-- CREATE TABLE query_field_values_v2 (
+--     id VARCHAR(96) NOT NULL,
+--     origin_id INTEGER NOT NULL,
+--     record_id VARCHAR(36) NOT NULL,
+--     detail_id VARCHAR(36),
+--     field_key VARCHAR(120) NOT NULL,
+--     legacy_key VARCHAR(120) NOT NULL,
+--     label VARCHAR(255) NOT NULL,
+--     unit VARCHAR(80),
+--     text_value TEXT,
+--     numeric_value FLOAT,
+--     range_min FLOAT,
+--     range_max FLOAT,
+--     value_type VARCHAR(24) NOT NULL,
+--     source_id VARCHAR(128),
+--     field_status VARCHAR(32) NOT NULL,
+--     value_status VARCHAR(32) NOT NULL,
+--     group_name VARCHAR(32) NOT NULL,
+--     context VARCHAR(255),
+--     evidence JSON NOT NULL,
+--     PRIMARY KEY (id)
+-- );
+-- CREATE INDEX ix_qfv2_lookup ON query_field_values_v2 (field_key, record_id, numeric_value);
+-- CREATE INDEX ix_query_field_values_v2_detail_id ON query_field_values_v2 (detail_id);
+-- CREATE INDEX ix_query_field_values_v2_field_key ON query_field_values_v2 (field_key);
+-- CREATE INDEX ix_query_field_values_v2_legacy_key ON query_field_values_v2 (legacy_key);
+-- CREATE INDEX ix_query_field_values_v2_numeric_value ON query_field_values_v2 (numeric_value);
+-- CREATE INDEX ix_query_field_values_v2_origin_id ON query_field_values_v2 (origin_id);
+-- CREATE INDEX ix_query_field_values_v2_record_id ON query_field_values_v2 (record_id);
+
+-- CREATE TABLE reports (
+--     id VARCHAR(36) NOT NULL,
+--     file_name VARCHAR(255) NOT NULL,
+--     file_hash VARCHAR(64) NOT NULL,
+--     format VARCHAR(16) NOT NULL,
+--     stored_path TEXT NOT NULL,
+--     report_type VARCHAR(255) NOT NULL,
+--     status VARCHAR(24) NOT NULL,
+--     record_count INTEGER NOT NULL,
+--     asset_count INTEGER NOT NULL,
+--     error TEXT,
+--     document JSON,
+--     summaries JSON,
+--     created_at DATETIME NOT NULL,
+--     updated_at DATETIME NOT NULL,
+--     PRIMARY KEY (id),
+--     UNIQUE (file_hash)
+-- );
+-- CREATE INDEX ix_reports_status ON reports (status);
+
+-- CREATE TABLE assets (
+--     report_id VARCHAR(36) NOT NULL,
+--     id VARCHAR(128) NOT NULL,
+--     kind VARCHAR(40) NOT NULL,
+--     stored_path TEXT,
+--     caption TEXT,
+--     source_id VARCHAR(128),
+--     payload JSON NOT NULL,
+--     PRIMARY KEY (report_id, id),
+--     FOREIGN KEY(report_id) REFERENCES reports (id)
+-- );
+
+-- CREATE TABLE issue_reviews (
+--     id INTEGER NOT NULL AUTO_INCREMENT,
+--     report_id VARCHAR(36) NOT NULL,
+--     fingerprint VARCHAR(64) NOT NULL,
+--     issue_id INTEGER NOT NULL,
+--     decision VARCHAR(24) NOT NULL,
+--     snapshot JSON NOT NULL,
+--     created_at DATETIME NOT NULL,
+--     PRIMARY KEY (id),
+--     FOREIGN KEY(report_id) REFERENCES reports (id)
+-- );
+-- CREATE INDEX ix_issue_reviews_report_fingerprint ON issue_reviews (report_id, fingerprint);
+-- CREATE INDEX ix_issue_reviews_report_id ON issue_reviews (report_id);
+
+-- CREATE TABLE issues (
+--     id INTEGER NOT NULL AUTO_INCREMENT,
+--     report_id VARCHAR(36) NOT NULL,
+--     code VARCHAR(100),
+--     message TEXT,
+--     source_id VARCHAR(128),
+--     record_id VARCHAR(36),
+--     payload JSON NOT NULL,
+--     PRIMARY KEY (id),
+--     FOREIGN KEY(report_id) REFERENCES reports (id)
+-- );
+-- CREATE INDEX ix_issues_report_id ON issues (report_id);
+
+-- CREATE TABLE record_corrections (
+--     record_id VARCHAR(36) NOT NULL,
+--     field_key VARCHAR(120) NOT NULL,
+--     report_id VARCHAR(36) NOT NULL,
+--     revision VARCHAR(36) NOT NULL,
+--     record_fingerprint VARCHAR(64) NOT NULL,
+--     metadata_snapshot JSON NOT NULL,
+--     value JSON,
+--     text_value TEXT,
+--     low NUMERIC(65, 30),
+--     high NUMERIC(65, 30),
+--     PRIMARY KEY (record_id, field_key),
+--     FOREIGN KEY(report_id) REFERENCES reports (id)
+-- );
+-- CREATE INDEX ix_record_corrections_report_id ON record_corrections (report_id);
+
+-- CREATE TABLE records (
+--     id VARCHAR(36) NOT NULL,
+--     report_id VARCHAR(36) NOT NULL,
+--     local_id VARCHAR(128) NOT NULL,
+--     sample_no VARCHAR(255),
+--     well VARCHAR(255),
+--     stratum VARCHAR(255),
+--     depth TEXT,
+--     testing_no VARCHAR(255),
+--     record_type VARCHAR(255),
+--     payload JSON NOT NULL,
+--     PRIMARY KEY (id),
+--     FOREIGN KEY(report_id) REFERENCES reports (id)
+-- );
+-- CREATE INDEX ix_records_record_type ON records (record_type);
+-- CREATE INDEX ix_records_report_id ON records (report_id);
+-- CREATE INDEX ix_records_sample_context ON records (sample_no, well, stratum);
+-- CREATE INDEX ix_records_sample_no ON records (sample_no);
+-- CREATE INDEX ix_records_stratum ON records (stratum);
+-- CREATE INDEX ix_records_testing_no ON records (testing_no);
+-- CREATE INDEX ix_records_well ON records (well);
+
+-- CREATE TABLE sources (
+--     report_id VARCHAR(36) NOT NULL,
+--     id VARCHAR(128) NOT NULL,
+--     kind VARCHAR(40),
+--     text TEXT,
+--     payload JSON NOT NULL,
+--     PRIMARY KEY (report_id, id),
+--     FOREIGN KEY(report_id) REFERENCES reports (id)
+-- );
+
+-- CREATE TABLE tasks (
+--     id VARCHAR(36) NOT NULL,
+--     report_id VARCHAR(36) NOT NULL,
+--     status VARCHAR(24) NOT NULL,
+--     stage VARCHAR(120) NOT NULL,
+--     message TEXT,
+--     error TEXT,
+--     created_at DATETIME NOT NULL,
+--     updated_at DATETIME NOT NULL,
+--     PRIMARY KEY (id),
+--     FOREIGN KEY(report_id) REFERENCES reports (id)
+-- );
+-- CREATE INDEX ix_tasks_report_id ON tasks (report_id);
+-- CREATE INDEX ix_tasks_status ON tasks (status);
+
+-- CREATE TABLE details (
+--     id VARCHAR(36) NOT NULL,
+--     record_id VARCHAR(36) NOT NULL,
+--     local_id VARCHAR(128),
+--     label TEXT,
+--     payload JSON NOT NULL,
+--     PRIMARY KEY (id),
+--     FOREIGN KEY(record_id) REFERENCES records (id)
+-- );
+-- CREATE INDEX ix_details_record_id ON details (record_id);
+
+-- CREATE TABLE field_values (
+--     id INTEGER NOT NULL AUTO_INCREMENT,
+--     record_id VARCHAR(36) NOT NULL,
+--     detail_id VARCHAR(36),
+--     field_key VARCHAR(120) NOT NULL,
+--     raw_name TEXT,
+--     raw_value TEXT,
+--     text_value TEXT,
+--     numeric_value FLOAT,
+--     range_min FLOAT,
+--     range_max FLOAT,
+--     value_type VARCHAR(24) NOT NULL,
+--     unit VARCHAR(80),
+--     source_id VARCHAR(128),
+--     method VARCHAR(80),
+--     review_required BOOL NOT NULL,
+--     PRIMARY KEY (id),
+--     FOREIGN KEY(record_id) REFERENCES records (id),
+--     FOREIGN KEY(detail_id) REFERENCES details (id),
+--     FOREIGN KEY(field_key) REFERENCES field_definitions (`key`)
+-- );
+-- CREATE INDEX ix_field_values_detail_id ON field_values (detail_id);
+-- CREATE INDEX ix_field_values_field_key ON field_values (field_key);
+-- CREATE INDEX ix_field_values_lookup ON field_values (field_key, numeric_value, record_id);
+-- CREATE INDEX ix_field_values_numeric_value ON field_values (numeric_value);
+-- CREATE INDEX ix_field_values_record_id ON field_values (record_id);

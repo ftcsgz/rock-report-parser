@@ -1,0 +1,48 @@
+.query-result-card {
+  /* Keep the rounded card edges while allowing the shortcut to stick to the viewport. */
+  overflow: clip;
+}
+.query-selection-trigger {
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+.query-selection-trigger:hover { text-decoration: underline; }
+.query-record-table tbody tr:has(.query-record-select input:checked),
+.query-record-table tbody tr:has(.query-record-select input:checked) > td {
+  background-color: #edf5ff;
+}
+.query-selection-bar {
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  padding: 6px 12px max(8px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.query-selection-bar[hidden] { display: none; }
+.query-selection-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 5px 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 2px 10px #2230471a;
+  pointer-events: auto;
+}
+.query-selection-bar-actions button { min-height: 34px; font-size: 13px; }
+.query-selection-drawer { width: min(420px, 100%); }
+.query-selection-list { list-style: decimal; padding-inline-start: 1.75rem; margin: 0; }
+.query-selection-item {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.query-selection-item::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.query-selection-item:first-child { padding-block-start: 0; }
+.query-selection-source { display: grid; gap: 2px; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.query-selection-item-actions { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.query-selection-item-actions button { min-height: 32px; padding-inline: 4px; }
+.query-selection-item-actions button:disabled { opacity: .45; }

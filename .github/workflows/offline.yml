@@ -1,0 +1,40 @@
+name: Offline tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
+        with:
+          node-version: "24"
+      - name: Install Windows dependencies
+        run: python -m pip install -r requirements.lock.txt
+      - name: Check installed dependencies
+        run: python -m pip check
+      - name: Check project map and static imports
+        run: python scripts/project_maintenance.py verify
+      - name: Generate synthetic Word and PDF samples
+        run: python scripts/create_demo.py
+      - name: Offline Python tests
+        run: python -m pytest -q -m "not mysql"
+      - name: Browser module tests
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -Path tests -Filter '*.test.mjs' -File | ForEach-Object FullName)
+          if (-not $files.Count) { throw 'No frontend tests found' }
+          node --test @files
