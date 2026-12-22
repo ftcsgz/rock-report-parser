@@ -66,4 +66,10 @@ node --test @files
 
 仓库只附带生成器和使用合成样例拍摄的界面截图。配置保存在 `local_config.json`，上传原件、派生文件及删除归档保存在 `data/`，解析内容还保存在 MySQL 中。备份时请一并保留原文件目录和独立数据库，避免将本机内容加入 Git。测试环境使用专用数据库，详见[隔离验证](PROJECT_MAP.md#隔离验证)。
 
-[依赖清单](requirements.txt)和[锁定版本](requirements.lock.txt)列出 Python 依赖。PDF 读取使用 [PyMuPDF](https://github.com/pymupdf/PyMuPDF#license)，分发或部署前应核对其许可条件。第三方组件保留各自的许可。
+[依赖清单](requirements.txt)和[锁定版本](requirements.lock.txt)列出 Python 依赖。各组件的许可、来源和再分发注意事项见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+## 开源许可
+
+Copyright © 2026 ftcsgz。项目自有代码按 [GNU Affero 通用公共许可证第 3 版](LICENSE)（`AGPL-3.0-only`）授权。在遵守许可条件的前提下，可以使用、修改、再分发和商用。软件按现状提供，在法律允许的范围内不提供担保。
+
+本项目采用 [PyMuPDF 的 AGPLv3 许可](https://pymupdf.io/licensing)。[完整项目源码](https://github.com/ftcsgz/rock-report-parser)包含安装、运行和测试说明。分发修改版或通过网络提供修改版时，请遵守 AGPLv3 的源码提供要求。部署时请让页脚的“查看源码”指向实际运行版本的完整对应源码，方便用户免费获取。请将凭据、原始报告和业务数据保留在本地。

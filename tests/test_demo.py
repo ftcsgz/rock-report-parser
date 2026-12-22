@@ -33,6 +33,10 @@ def test_demo_tables_have_real_text_and_no_personal_metadata(tmp_path):
         assert not document.core_properties.author and not document.core_properties.last_modified_by
     with pymupdf.open(pdf) as document:
         assert not document.metadata["author"]
+        producer = document.metadata["producer"]
+        assert f"PyMuPDF {pymupdf.VersionBind}" in producer
+        assert f"MuPDF {pymupdf.VersionFitz}" in producer
+        assert "Artifex" in producer and "AGPLv3" in producer
         assert NOTICE in document[0].get_text()
 
 

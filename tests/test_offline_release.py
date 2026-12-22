@@ -3,6 +3,7 @@ import csv
 import io
 import json
 from contextlib import nullcontext
+from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -15,6 +16,21 @@ from sqlalchemy import literal, select
 from app import api, comparison_export, csv_export, query_visibility
 from app.config import get_settings
 from app.models import Base
+
+
+def test_release_links_and_dependency_notices():
+    root = Path(__file__).resolve().parents[1]
+    page = (root / "static/index.html").read_text(encoding="utf-8")
+    repository = "https://github.com/ftcsgz/rock-report-parser"
+    assert f'href="{repository}"' in page
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        assert (root / name).is_file()
+        assert f'href="{repository}/blob/main/{name}"' in page
+    notices = (root / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+    for pin in (root / "requirements.lock.txt").read_text(encoding="utf-8").splitlines():
+        if "==" in pin:
+            assert f"`{pin}`" in notices
+    assert "static/vendor/axios.LICENSE.txt" in notices
 
 
 def test_health_never_starts_a_worker(monkeypatch):

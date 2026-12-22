@@ -12,6 +12,7 @@
 | 原文与数值 | [分段](app/parsing/table_segments.py) 与 [抽取](app/parsing/extract.py) 确定局部表头和样品。[原文证据](app/field_evidence.py) 与 [PDF 证据](app/pdf_evidence.py) 复核位置，[规范值](app/field_quality.py) 记录原始单位和换算。 |
 | 查看和修正 | [解析详情](static/js/detail.js) 提供[原文对照](static/js/source-compare.js)。[记录修正](app/record_corrections.py) 另存人工改动与版本，保留原始解析证据。整份报告删除前会[归档和校验](app/report_deletion.py)。 |
 | 查询与导出 | [查询页](static/js/query.js) 组合筛选和排序，[已选记录](static/js/query-selection.js) 维护对比顺序。[完整查询导出](app/csv_export.py) 分批生成 CSV，[样品对比](static/js/query-compare.js) 使用当前快照导出 [XLSX](app/comparison_export.py)。 |
+| 授权与源码 | [页面页脚](static/index.html)提供源码、[AGPLv3 全文](LICENSE)和[第三方声明](THIRD_PARTY_NOTICES.md)入口，依赖升级后同步核对锁定版本与声明。 |
 | 布局 | [页面入口](static/index.html) 引用本地资源和 [CSS](static/styles.css)，桌面保留侧栏，窄屏切换到上下布局。前端无需打包工具。 |
 
 ## 本机数据
@@ -56,7 +57,9 @@ try {
 | [.gitattributes](.gitattributes) | 约定源码、Windows 启动脚本、第三方组件和图片的 Git 换行与二进制规则 |
 | [.github/workflows/offline.yml](.github/workflows/offline.yml) | Windows、Python 3.14 和 Node 24 的无库测试，不使用私有材料 |
 | [.gitignore](.gitignore) | 忽略凭据、虚拟环境、业务材料和可再生缓存 |
-| [README.md](README.md) | 安装、启动、配置、操作及交付入口 |
+| [README.md](README.md) | 安装、启动、配置、操作及开源许可 |
+| [LICENSE](LICENSE) | GNU AGPL 第 3 版许可全文 |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | 随附组件与安装依赖的版本、来源和许可 |
 | [pytest.ini](pytest.ini) | 指定测试目录、导入路径及需显式隔离库的 mysql 标记 |
 | [requirements.lock.txt](requirements.lock.txt) | 固定本机可复现依赖版本 |
 | [requirements.txt](requirements.txt) | 声明Python运行及验收依赖范围 |
@@ -109,7 +112,7 @@ try {
 | 文件 | 职责 |
 | --- | --- |
 | [static/favicon.svg](static/favicon.svg) | 网站图标，由首页link引用 |
-| [static/index.html](static/index.html) | 挂载页面和overlay根节点，统一共用模块版本并提供加载失败提示 |
+| [static/index.html](static/index.html) | 挂载工作区与浮层，提供源码和许可入口，统一共用模块版本并提供加载失败提示 |
 | [static/js/app.js](static/js/app.js) | 三个页面的路由、挂载、卸载、运行会话与健康检查 |
 | [static/js/common.js](static/js/common.js) | DOM 构造、同源请求、连接状态、成功提示收起、取消和查询缓存失效事件 |
 | [static/js/detail-content.js](static/js/detail-content.js) | 组织样品、明细和已知归属的图库及图表 |
@@ -141,7 +144,7 @@ try {
 
 | 文件 | 职责 |
 | --- | --- |
-| [scripts/create_demo.py](scripts/create_demo.py) | 生成两份合成 Word 和一份文字层 PDF，遇到同名异内容文件停止 |
+| [scripts/create_demo.py](scripts/create_demo.py) | 生成两份合成 Word 和一份带生成工具署名的文字层 PDF，遇到同名异内容文件停止 |
 | [scripts/init_db.py](scripts/init_db.py) | 显式初始化、只读结构核对或离线输出 SQL 参考 |
 | [scripts/project_maintenance.py](scripts/project_maintenance.py) | 只读核对项目地图覆盖、文档链接、前端导入与页面资源 |
 
@@ -178,13 +181,13 @@ try {
 | [tests/test_catalog_stats.py](tests/test_catalog_stats.py) | 统计去重/多原因、类型范围及重解析缓存刷新 |
 | [tests/test_comparison_export.py](tests/test_comparison_export.py) | Excel HTTP 下载、数值和文本类型、长度与形状校验 |
 | [tests/test_db_schema.py](tests/test_db_schema.py) | 版本、归属、不兼容列、缺表和已停用结构的拦截 |
-| [tests/test_demo.py](tests/test_demo.py) | 合成材料内容、可重复生成及冲突保护 |
+| [tests/test_demo.py](tests/test_demo.py) | 合成材料内容、PDF 署名、可重复生成及冲突保护 |
 | [tests/test_desktop_browser.py](tests/test_desktop_browser.py) | 独立profile命令、交互沙箱和严格归属目录清理保护 |
 | [tests/test_field_catalog.py](tests/test_field_catalog.py) | 旧键别名、候选目录、冲突值和cm/mm查询排序CSV回归 |
 | [tests/test_field_quality_v2.py](tests/test_field_quality_v2.py) | 0/缺失、不同指标、单位、转置和日期的规范化边界 |
 | [tests/test_issue_reviews.py](tests/test_issue_reviews.py) | 三态/列表筛选分页、持久事件、指纹变化和旧状态/错误保护回归 |
 | [tests/test_numeric_quality.py](tests/test_numeric_quality.py) | 逐值可靠性、0/空、区间、缩放与查询CSV一致性 |
-| [tests/test_offline_release.py](tests/test_offline_release.py) | 健康状态、本地 API 文档、隔离目录、字段隐藏和导出预算 |
+| [tests/test_offline_release.py](tests/test_offline_release.py) | 源码入口与许可清单、健康状态、本地 API 文档、隔离目录、字段隐藏和导出预算 |
 | [tests/test_parser.py](tests/test_parser.py) | 合成报告的文件改名、列序、PDF 表格原文和格式错误处理 |
 | [tests/test_parser_scopes.py](tests/test_parser_scopes.py) | 合成材料的样品范围、未知指标、无归属表和参数卡片 |
 | [tests/test_pdf_evidence.py](tests/test_pdf_evidence.py) | 文字层 PDF 来源位置、归属与无证据时禁止比较 |

@@ -107,7 +107,12 @@ def _docx(*, mixed):
 
 def _pdf():
     with pymupdf.open() as doc:
-        doc.set_metadata({"title": TITLE, "subject": NOTICE})
+        doc.set_metadata({
+            "title": TITLE,
+            "subject": NOTICE,
+            "producer": (f"PyMuPDF {pymupdf.VersionBind} / MuPDF {pymupdf.VersionFitz} "
+                         "(AGPLv3) - Copyright Artifex Software, Inc."),
+        })
         page = doc.new_page(width=612, height=396)
         page.insert_text((54, 62), TITLE, fontname="china-s", fontsize=21)
         page.insert_text((54, 98), NOTICE, fontname="china-s", fontsize=12, color=(0.57, 0.29, 0.12))

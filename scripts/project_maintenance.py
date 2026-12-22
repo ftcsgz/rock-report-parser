@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def maintained():
     for path in ROOT.iterdir():
         if path.is_file() and (path.suffix in {".py", ".md", ".txt", ".bat", ".ini"}
-                               or path.name in {".gitignore", ".gitattributes", ".env.example"}):
+                               or path.name in {".gitignore", ".gitattributes", ".env.example", "LICENSE"}):
             yield path
     for name in ("app", "static", "scripts", "tests", "sql", ".github", "docs"):
         for path in (ROOT / name).rglob("*"):

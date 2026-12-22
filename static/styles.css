@@ -780,13 +780,29 @@ tbody tr:hover {
   max-width: 50%
 }
 
+.workspace-footer,
+.workspace-footer .license-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px
+}
+
 .workspace-footer {
-  font-size: 11px;
-  color: #9ca8b8;
+  font-size: 12px;
+  color: #566780;
   border-top: 1px solid #e6ebf2;
   padding: 14px 32px;
-  display: flex;
   justify-content: space-between
+}
+
+.workspace-footer a {
+  color: #25579e
+}
+
+.workspace-footer a:hover,
+.workspace-footer a:focus-visible {
+  text-decoration: underline
 }
 
 .detail-layout {
@@ -1626,8 +1642,7 @@ tbody tr:hover {
   }
 
   .workspace-footer {
-    padding: 14px 18px;
-    font-size: 10px
+    padding: 14px 18px
   }
 
   .card-header {
